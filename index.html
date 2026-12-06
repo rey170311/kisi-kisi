@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBT PSAS Bahasa Jawa Kelas X - SMK Hasyim Asy'ari Bojong</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f1f5f9;
+      user-select: none;
+    }
+    .option-card {
+      transition: all 0.18s ease;
+    }
+    .option-card:hover {
+      transform: translateY(-1px);
+    }
+    .nav-btn {
+      transition: all 0.15s ease;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- HEADER CBT -->
+  <header class="bg-emerald-800 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-400 text-emerald-950 font-extrabold flex items-center justify-center text-lg shadow">
+          BJ
+        </div>
+        <div>
+          <h1 class="font-bold text-base sm:text-lg leading-tight">PSAS BAHASA JAWA — KELAS X</h1>
+          <p class="text-xs text-emerald-200">SMK Hasyim Asy'ari Bojong • Tahun Pelajaran 2026/2027</p>
+        </div>
+      </div>
+
+      <div id="header-controls" class="hidden flex items-center gap-3 sm:gap-5">
+        <div class="hidden md:block text-right">
+          <div id="display-nama" class="text-sm font-semibold text-white">Siswa</div>
+          <div id="display-kelas" class="text-xs text-emerald-200">Kelas X</div>
+        </div>
+        <div class="bg-emerald-950/70 border border-emerald-600/50 px-3.5 py-1.5 rounded-xl flex items-center gap-2">
+          <span class="text-xs text-emerald-300 uppercase tracking-wider font-semibold">Sisa Waktu</span>
+          <span id="timer-display" class="font-mono font-bold text-amber-300 text-base sm:text-lg">90:00</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HALAMAN AWAL (LOGIN / IDENTITAS) -->
+  <main id="screen-welcome" class="flex-1 flex items-center justify-center p-4">
+    <div class="max-w-xl w-full bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-emerald-800 to-teal-700 p-6 text-white">
+        <span class="inline-block px-3 py-1 bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-semibold rounded-full mb-2">
+          Simulasi Ujian Sekolah (CBT)
+        </span>
+        <h2 class="text-2xl font-extrabold">Penilaian Sumatif Akhir Semester</h2>
+        <p class="text-emerald-100 text-sm mt-1">Mata Pelajaran Bahasa Jawa — Kelas X (Kurikulum Merdeka)</p>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
+          <div>
+            <div class="text-xs text-slate-500">Jumlah Soal</div>
+            <div class="font-bold text-slate-800 text-base">50 Pilihan Ganda</div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500">Alokasi Waktu</div>
+            <div class="font-bold text-slate-800 text-base">90 Menit</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <div class="text-xs text-slate-500">KKM / Target</div>
+            <div class="font-bold text-emerald-700 text-base">75 Poin</div>
+          </div>
+        </div>
+
+        <form id="start-form" class="space-y-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Nama Lengkap Peserta</label>
+            <input type="text" id="input-nama" required placeholder="Contoh: Ahmad Fauzan"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none text-sm" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Kelas / Jurusan</label>
+              <input type="text" id="input-kelas" required placeholder="Contoh: X TKJ 1"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Nomor Absen / Peserta</label>
+              <input type="text" id="input-absen" required placeholder="Contoh: 05"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none text-sm" />
+            </div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 space-y-1">
+            <p class="font-bold">Petunjuk Pengerjaan:</p>
+            <ul class="list-disc list-inside space-y-0.5 text-amber-800">
+              <li>Seluruh soal disusun sesuai 50 indikator kisi-kisi PSAS Bahasa Jawa Kelas X.</li>
+              <li>Pilih salah satu jawaban paling tepat (A, B, C, D, atau E).</li>
+              <li>Gunakan tombol <b>Ragu-ragu</b> jika ingin menandai soal untuk ditinjau ulang.</li>
+              <li>Setelah selesai, klik <b>Selesai Ujian</b> untuk melihat nilai dan pembahasan lengkap.</li>
+            </ul>
+          </div>
+
+          <button type="submit"
+            class="w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl shadow-lg shadow-emerald-700/20 transition cursor-pointer">
+            Mulai Kerjakan Ujian Sekarang →
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- HALAMAN UJIAN UTAMA -->
+  <main id="screen-exam" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- AREA SOAL (KIRI / UTAMA) -->
+      <section class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 mb-5">
+          <div class="flex items-center gap-2.5">
+            <span class="bg-emerald-700 text-white font-bold px-3.5 py-1 rounded-lg text-sm">
+              Soal No. <span id="q-number">1</span> / 50
+            </span>
+            <span id="q-topic" class="bg-slate-100 text-slate-700 font-semibold px-3 py-1 rounded-lg text-xs border border-slate-200">
+              Teks Deskripsi
+            </span>
+          </div>
+          <div class="text-xs text-slate-500">
+            Terjawab: <span id="answered-count" class="font-bold text-emerald-700">0</span> / 50
+          </div>
+        </div>
+
+        <!-- BACAAN / KUTIPAN JIKA ADA -->
+        <div id="q-passage-box" class="hidden mb-5 bg-slate-50 border-l-4 border-emerald-600 p-4 rounded-r-xl text-sm leading-relaxed text-slate-700 whitespace-pre-line"></div>
+
+        <!-- PERTANYAAN -->
+        <div id="q-text" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-6"></div>
+
+        <!-- PILIHAN JAWABAN -->
+        <div id="q-options" class="space-y-3"></div>
+
+        <!-- NAVIGASI BAWAH -->
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <button id="btn-prev" onclick="prevQuestion()"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm disabled:opacity-40 cursor-pointer">
+            ← Sebelumnya
+          </button>
+
+          <label class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 font-semibold text-sm cursor-pointer select-none">
+            <input type="checkbox" id="chk-ragu" onchange="toggleRagu()" class="w-4 h-4 accent-amber-500 rounded" />
+            <span>Ragu-ragu</span>
+          </label>
+
+          <button id="btn-next" onclick="nextQuestion()"
+            class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm cursor-pointer">
+            Selanjutnya →
+          </button>
+        </div>
+      </section>
+
+      <!-- PANEL NAVIGASI NOMOR (KANAN) -->
+      <aside class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sticky top-20">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-bold text-slate-800 text-sm">Navigasi Nomor Soal</h3>
+          <span class="text-xs text-slate-500">Klik nomor untuk lompat</span>
+        </div>
+
+        <div class="flex flex-wrap gap-3 text-xs mb-4 pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-emerald-600 inline-block"></span>
+            <span>Sudah dijawab</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span>
+            <span>Ragu-ragu</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"></span>
+            <span>Belum</span>
+          </div>
+        </div>
+
+        <div id="nav-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-2 max-h-80 overflow-y-auto custom-scroll pr-1"></div>
+
+        <button onclick="confirmFinish()"
+          class="mt-5 w-full py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl shadow-md shadow-rose-600/20 text-sm transition cursor-pointer">
+          Selesai & Kumpulkan Ujian
+        </button>
+      </aside>
+    </div>
+  </main>
+
+  <!-- MODAL KONFIRMASI SELESAI -->
+  <div id="modal-confirm" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <h3 class="text-lg font-extrabold text-slate-900">Konfirmasi Selesai Ujian</h3>
+      <p id="confirm-summary" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
+      <div class="mt-6 flex justify-end gap-3">
+        <button onclick="closeConfirmModal()"
+          class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 cursor-pointer">
+          Kembali ke Soal
+        </button>
+        <button onclick="finishExam()"
+          class="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm cursor-pointer">
+          Ya, Kumpulkan Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN HASIL & PEMBAHASAN -->
+  <main id="screen-result" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-8 space-y-6">
+    <!-- KARTU SKOR -->
+    <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-emerald-800 to-teal-700 p-6 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full font-semibold">Hasil Latihan PSAS</span>
+          <h2 id="res-nama" class="text-2xl font-extrabold mt-2">Nama Siswa</h2>
+          <p id="res-info" class="text-emerald-100 text-sm">Kelas X • Absen 01</p>
+        </div>
+        <div class="bg-white text-slate-900 rounded-2xl px-6 py-4 text-center shadow-lg min-w-[140px]">
+          <div class="text-xs font-bold text-slate-500 uppercase">Nilai Akhir</div>
+          <div id="res-score" class="text-4xl font-extrabold text-emerald-700 mt-0.5">0</div>
+          <div id="res-predicate" class="text-xs font-bold mt-1 px-2 py-0.5 rounded-full inline-block"></div>
+        </div>
+      </div>
+
+      <div class="p-6 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center bg-slate-50 border-b border-slate-200">
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+          <div class="text-xs text-slate-500">Jawaban Benar</div>
+          <div id="res-correct" class="text-xl font-extrabold text-emerald-600 mt-1">0</div>
+        </div>
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+          <div class="text-xs text-slate-500">Jawaban Salah</div>
+          <div id="res-wrong" class="text-xl font-extrabold text-rose-600 mt-1">0</div>
+        </div>
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+          <div class="text-xs text-slate-500">Tidak Dijawab</div>
+          <div id="res-unanswered" class="text-xl font-extrabold text-slate-600 mt-1">0</div>
+        </div>
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+          <div class="text-xs text-slate-500">Waktu Pengerjaan</div>
+          <div id="res-time" class="text-xl font-extrabold text-amber-600 mt-1">00:00</div>
+        </div>
+      </div>
+
+      <div class="p-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterReview('all')" id="filter-all"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 text-white cursor-pointer">
+            Semua Soal (50)
+          </button>
+          <button onclick="filterReview('wrong')" id="filter-wrong"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            Hanya yang Salah / Kosong
+          </button>
+        </div>
+        <button onclick="location.reload()"
+          class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow cursor-pointer">
+          ↻ Ulangi Latihan Soal
+        </button>
+      </div>
+    </div>
+
+    <!-- DAFTAR PEMBAHASAN -->
+    <div id="review-list" class="space-y-4"></div>
+  </main>
+
+  <script>
+    // BANK SOAL 50 BUTIR SESUAI KISI-KISI PSAS BAHASA JAWA KELAS X
+    const QUESTIONS = [
+      {
+        no: 1,
+        topic: "Teks Deskripsi",
+        passage: "Candhi Borobudur dumunung ing Kabupaten Magelang, Jawa Tengah. Wangunan iki nduweni undhak-undhakan cacah sepuluh kang saben tataran dihiasi relief endah lan stupa-stupa watu kang tumata rapi.",
+        question: "Wacan ing ndhuwur kalebu jinising teks deskripsi amarga nduweni ancas (tujuan) kanggo ....",
+        options: [
+          "ngajak para pamaca supaya gelem plesir menyang Candhi Borobudur",
+          "nggambarake kahanan lan wujud sawijining objek kanthi cetha supaya pamaca kaya-kaya nyawang dhewe",
+          "nyritakake urutan kedadeyan sejarah nalika Candhi Borobudur dibangun",
+          "menehi panemu utawa argumen ngenani pentinge nguri-uri cagar budaya",
+          "ngandharake tata cara mlaku-mlaku ing kawasan wisata Candhi Borobudur"
+        ],
+        answer: 1,
+        explanation: "Teks deskripsi nduweni tujuan nggambarake sawijining objek, panggonan, utawa kahanan kanthi rinci lan cetha saengga pamaca kaya-kaya ngrasakake utawa ndeleng dhewe objek kasebut."
+      },
+      {
+        no: 2,
+        topic: "Teks Deskripsi",
+        passage: "Saben esuk ing pasar tradisional swarane wong adol tinuku keprungu rame. Ambune gorengan anget lan kopi tubruk sumebar ing sakiwa tengene warung pojok, dene sayuran seger katon ijo sumringah ing dhasaran.",
+        question: "Adhedhasar isine wacan kasebut, titikane (ciri utama) teks deskripsi kang paling katon yaiku ....",
+        options: [
+          "nggunakake alur maju lan mundur kanggo nyritakake paraga",
+          "ngemot data statistik cacahing bakul ing pasar tradisional",
+          "nglibatake panca indriya (pangrungu, pangganda, lan pandeleng) nalika nggambarake kahanan",
+          "nggunakake tembung pangajak supaya wong padha blanja menyang pasar",
+          "ngandharake sebab-akibat mudhune rega sayuran ing pasar"
+        ],
+        answer: 2,
+        explanation: "Ciri utama teks deskripsi yaiku nggambarake objek kanthi nglibatake panca indriya (keprungu = pangrungu, ambune = pangganda, katon = pandeleng)."
+      },
+      {
+        no: 3,
+        topic: "Teks Deskripsi",
+        question: "Ing ngisor iki kang kalebu ukara teks deskripsi yaiku ....",
+        options: [
+          "Ayo padha njaga karesikan lingkungan sekolah supaya sehat lan nyaman!",
+          "Wingi esuk Budi budhal menyang sekolah numpak sepedha onthel.",
+          "Gunung Slamet katon gagah prakosa, puncake ketutup pedhut putih tipis ing wayah esuk.",
+          "Miturut panaliten, sampah plastik bisa ngrusak kesuburan lemah nganti atusan taun.",
+          "Carane gawe wedang jahe yaiku geprek jahe banjur godhog nganggo banyu umob."
+        ],
+        answer: 2,
+        explanation: "Ukara 'Gunung Slamet katon gagah prakosa...' nggambarake wujud lan kahanan gunung kanthi cetha saengga kalebu teks deskripsi."
+      },
+      {
+        no: 4,
+        topic: "Teks Deskripsi",
+        passage: "Omah joglo iku cagake papat diarani saka guru. Ing tengah-tengah pendhapa ana lampu gantung kuningan klasik, dene gebyok kayu jatine diukir kanthi motif kembang melathi kang alus banget.",
+        question: "Yen dideleng saka cara pang gambarane (penggambarannya), kutipan teks kasebut kalebu jenis deskripsi ....",
+        options: [
+          "deskripsi subjektif (ngutamakake rasa pangrasane penulis)",
+          "deskripsi spasial (nggambarake ruwangan, barang, utawa papan panggonan)",
+          "deskripsi ekspositoris (ngandharake langkah-langkah gawe barang)",
+          "deskripsi sugestif (ngajak pamaca nindakake pakaryan)",
+          "deskripsi kronologis (ngurutake wektu kedadeyan)"
+        ],
+        answer: 1,
+        explanation: "Deskripsi spasial yaiku paragraf deskripsi kang nggambarake papan panggonan, ruwangan, utawa barang/objek kanthi rinci."
+      },
+      {
+        no: 5,
+        topic: "Teks Deskripsi",
+        passage: "Sawah ing desaku katon ijo royo-royo nalika mangsa rendheng teka, tanduran pari padha subur nyenengake mripat.",
+        question: "Apa pigunane (fungsine) tembung 'ijo royo-royo' ing ukara deskripsi kasebut?",
+        options: [
+          "Menehi katrangan wektu nalika tanduran pari dipanen",
+          "Mbangun daya bayang visual pamaca ngenani werna ijo kang seger lan subur banget",
+          "Nuduhake rasa gela amarga tanduran pari durung bisa dipanen",
+          "Ngajak para tani supaya sregep nandur pari ing mangsa rendheng",
+          "Njlentrehake rega gabah ing desa nalika mangsa panen"
+        ],
+        answer: 1,
+        explanation: "Ungkapan 'ijo royo-royo' (tembung saroja/pangiyat) fungsine nguatake gambaran visual supaya pamaca bisa mbayangake kaendahan lan kesuburane tanduran kang ijo banget."
+      },
+      {
+        no: 6,
+        topic: "Teks Deskripsi",
+        question: "Apa tujuane pangripta (penulis) nggambarake sawijining objek kanthi rinci lan detail ing sajroning teks deskripsi?",
+        options: [
+          "Supaya teks dadi luwih dawa lan akeh cacahe tembung",
+          "Supaya pamaca bisa ngrasakake, ndeleng, lan ngalami dhewe objek sing digambarake kanthi cetha",
+          "Supaya pamaca gelem tuku barang sing dipromosekake ing sajroning teks",
+          "Supaya bisa mbandhingake antarane siji paraga lan paraga liyane",
+          "Supaya pamaca ngerti urutan wektu kedadeyan saka wiwitan nganti pungkasan"
+        ],
+        answer: 1,
+        explanation: "Penggambaran rinci ing teks deskripsi tujuane supaya pamaca oleh gambaran kang utuh lan kaya-kaya nyawang utawa ngrasakake dhewe objek kasebut."
+      },
+      {
+        no: 7,
+        topic: "Teks Persuasi",
+        passage: "Basa Jawa iku warisan leluhur kang adiluhung. Yen dudu awake dhewe minangka generasi mudha kang nguri-uri, sapa maneh? Mula saka kuwi, ayo padha dibiasakake nggunakake basa Jawa krama nalika matur marang wong tuwa lan guru.",
+        question: "Wacan ing ndhuwur kalebu teks persuasi amarga nduweni ancas (tujuan) kanggo ....",
+        options: [
+          "nyritakake asal-usule aksara Jawa ing tanah Jawa",
+          "nggambarake kaendahan busana adat Jawa Tengah",
+          "mbujuk lan ngajak pamaca supaya gelem nindakake apa kang dikarepake penulis",
+          "menehi katrangan ngenani bedane basa ngoko lan basa krama",
+          "ngandharake akibat yen siswa ora nggatekake piwulang ing kelas"
+        ],
+        answer: 2,
+        explanation: "Teks persuasi yaiku teks kang isine pangajak utawa bujukan supaya pamaca yakin lan gelem nindakake apa kang diandharake penulis."
+      },
+      {
+        no: 8,
+        topic: "Teks Persuasi",
+        question: "Gatekna ukara-ukara ing ngisor iki!\n(1) Wingi ing lapangan ana lomba bal-balan.\n(2) Sampah kang numpuk ing kalen bisa njalari banjir nalika udan deres.\n(3) Mulane, sumangga kita bebarengan njaga karesikan kanthi mbuwang sampah ing panggonane.\n(4) Banyu kali iku katon bening banget.\nUkara kang ngemot unsur persuasi dituduhake nomer ....",
+        options: [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)",
+          "(1) lan (4)"
+        ],
+        answer: 2,
+        explanation: "Ukara nomer (3) ngemot tembung pangajak 'sumangga kita bebarengan...' kang nuduhake unsur persuasi."
+      },
+      {
+        no: 9,
+        topic: "Teks Persuasi",
+        passage: "Para siswa SMK Hasyim Asy'ari, mangga kita tingkatake disiplin lan sregep maca buku ing perpustakaan supaya wawasan kita saya jembar.",
+        question: "Tembung ing ukara kasebut kang nduweni fungsi minangka tembung pangajak (kata ajakan) yaiku ....",
+        options: [
+          "para siswa",
+          "mangga",
+          "perpustakaan",
+          "wawasan",
+          "saya jembar"
+        ],
+        answer: 1,
+        explanation: "Tembung 'mangga' (utawa ayo, sumangga, becike) minangka tembung pangajak ing basa Jawa."
+      },
+      {
+        no: 10,
+        topic: "Teks Persuasi",
+        question: "Ing ngisor iki ukara kang paling cetha nuduhake unsur persuasi yaiku ....",
+        options: [
+          "Udud ngemot ewonan zat kimia mbebayani tumrap kesehatan paru-paru.",
+          "Akeh nom-noman saiki kang wis wiwit nyoba udud ing njaba sekolah.",
+          "Aja nganti masa depanmu rusak mung merga udud, ayo mandheg udud wiwit saiki!",
+          "Rega rokok saben taun mundhak amarga pajak cukai sing saya dhuwur.",
+          "Ing warung pojok sekolah wis dipasang tulisan kawasan tanpa rokok."
+        ],
+        answer: 2,
+        explanation: "Ukara 'Aja nganti... ayo mandheg udud wiwit saiki!' kanthi cetha ngajak lan mbujuk pamaca kanggo ninggalake pakulinan udud."
+      },
+      {
+        no: 11,
+        topic: "Teks Persuasi",
+        question: "Ukara pangajak kang paling trep kanggo nuwuhake semangat sinau para siswa yaiku ....",
+        options: [
+          "Sinau iku pancen abot, mula yen kesel luwih becik turu wae.",
+          "Ayo padha mempeng sinau wiwit saiki supaya bisa nggayuh cita-cita lan mbanggakake wong tuwa!",
+          "Ujian sekolah mung dilakoni setahun sepisan dadi ora usah dipikir nemen-nemen.",
+          "Buku pelajaran ing perpustakaan sekolah wis ditata rapi dening petugas.",
+          "Yen biji ulangan elek, mengko bisa melu remidi ing minggu ngarep."
+        ],
+        answer: 1,
+        explanation: "Ukara kasebut nggunakake tembung 'ayo' lan menehi motivasi positif kanggo nuwuhake semangat sinau."
+      },
+      {
+        no: 12,
+        topic: "Teks Persuasi",
+        question: "Kepriye carane nguatake ukara pangajak ing sajroning teks persuasi supaya bisa ditampa lan dipercaya dening pamaca?",
+        options: [
+          "Nggunakake tembung-tembung kang kasar lan meksa pamaca",
+          "Nyertakake fakta, data, utawa bukti kang nyata minangka dhasar argumen",
+          "Nggawe irah-irahan (judul) kang dawa banget lan angel dimangerteni",
+          "Nambahake crita fiksi utawa dongeng kang ora ana sambung rapete",
+          "Ngilangi kabeh tanda baca supaya katon ringkes"
+        ],
+        answer: 1,
+        explanation: "Persuasi bakal luwih dipercaya pamaca yen pangajake didhasari dening fakta, data, lan alesan kang logis."
+      },
+      {
+        no: 13,
+        topic: "Teks Narasi",
+        passage: "Esuk iku jam 06.00 Rini wis tangi. Sawise adus lan sarapan, dheweke pamit marang bapak ibune. Ing tengah dalan, ban sepedhane gembos. Rini banjur nuntun sepedhane nganti tekan bengkel cedhak prapatan sadurunge nerusake laku menyang sekolah.",
+        question: "Wacan kasebut kalebu teks narasi amarga ....",
+        options: [
+          "nggambarake wujude sepedha onthel duweke Rini kanthi rinci",
+          "nyritakake rerangkening kedadeyan kanthi urutan wektu (kronologis) kang dialami paraga",
+          "ngajak para siswa supaya tangi esuk lan sarapan sadurunge sekolah",
+          "ngandharake carane nambal ban sepedha kang gembos",
+          "menehi panemu babagan pentinge numpak sepedha menyang sekolah"
+        ],
+        answer: 1,
+        explanation: "Teks narasi yaiku karangan kang nyritakake sawijining prastawa utawa kedadeyan kanthi urut adhedhasar urutan wektu (kronologis)."
+      },
+      {
+        no: 14,
+        topic: "Teks Narasi",
+        passage: "Swara ombak gumuruh nabrak karang. Angin segara sumilir nggawa hawa adhem. Bocah-bocah padha dolanan wedhi putih sinambi ngenteni srengenge angslup ing sisih kulon.",
+        question: "Latar panggonan (tempat) kang digambarake ing kutipan crita kasebut yaiku ing ....",
+        options: [
+          "puncak gunung",
+          "tengah sawah",
+          "pinggir segara / pantai",
+          "njero kelas",
+          "pasar tradisional"
+        ],
+        answer: 2,
+        explanation: "Tembung kunci 'swara ombak', 'angin segara', lan 'wedhi putih' nuduhake latar panggonan ing pinggir segara/pantai."
+      },
+      {
+        no: 15,
+        topic: "Narasi Ekspositoris",
+        passage: "Ki Hajar Dewantara miyos ing Yogyakarta tanggal 2 Mei 1889 kanthi asma Raden Mas Soewardi Soerjaningrat. Panjenengane ngedegake Taman Siswa tanggal 3 Juli 1922 kanggo menehi kesempatan pendidikan tumrap rakyat pribumi.",
+        question: "Wacan ngenani tokoh Ki Hajar Dewantara ing ndhuwur kalebu narasi ekspositoris amarga ....",
+        options: [
+          "ngandhut unsur imajinasi lan khayalan kanggo panglipur ati",
+          "nyritakake prastawa nyata adhedhasar fakta kang tujuane nambah kawruh pamaca",
+          "nggunakake basa rinengga lan purwakanthi kang endah banget",
+          "ngajak pamaca supaya niru kabeh lelakone paraga fiksi",
+          "nggambarake pasuryane tokoh kanthi rinci tanpa nyebutake wektu"
+        ],
+        answer: 1,
+        explanation: "Narasi ekspositoris yaiku narasi kang nyritakake prastawa utawa kisah nyata (kayata biografi tokoh) kanthi objektif lan informatif kanggo nambah kawruh."
+      },
+      {
+        no: 16,
+        topic: "Geguritan",
+        question: "Tembung 'geguritan' asale saka tembung lingga 'gurit' kang nduweni teges ....",
+        options: [
+          "nembangake macapat",
+          "kidung utawa tulisan kang awujud tatahan",
+          "crita rakyat kang turun-temurun",
+          "pidhato resmi ing acara adat",
+          "pacelathon antarane wong loro"
+        ],
+        answer: 1,
+        explanation: "Tembung 'gurit' tegese kidung, tulisan, utawa tatahan. Geguritan yaiku karya sastra Jawa awujud puisi."
+      },
+      {
+        no: 17,
+        topic: "Geguritan",
+        question: "Ing ngisor iki kang kalebu titikane (ciri-ciri) geguritan gagrag lawas (tradisional) yaiku ....",
+        options: [
+          "ora kaiket dening guru gatra, guru wilangan, lan guru lagu",
+          "diwiwiti nganggo tembung 'sun gegurit' lan kaiket paugeran tartamtu",
+          "wujud tipografine bebas lan bisa nganggo basa campuran",
+          "cacahe gatra ing saben pada bebas tanpa aturan",
+          "ora mbutuhake purwakanthi utawa rima ing pungkasane gatra"
+        ],
+        answer: 1,
+        explanation: "Geguritan gagrag lawas nduweni ciri khas diwiwiti ukara 'sun gegurit', cacahe gatra saben pada tartamtu (lumrahe 4 gatra utawa luwih), guru wilangan padha, lan rima/dhong-dhinge runtut."
+      },
+      {
+        no: 18,
+        topic: "Geguritan",
+        question: "Titikan utama kang mbedakake geguritan gagrag anyar (modern) karo geguritan gagrag lawas yaiku ....",
+        options: [
+          "geguritan gagrag anyar kudu ditembangake nganggo gamelan",
+          "geguritan gagrag anyar wis ora kaiket dening paugeran guru gatra, guru wilangan, lan guru lagu",
+          "geguritan gagrag anyar mesthi diwiwiti tembung 'sun gegurit'",
+          "geguritan gagrag anyar mung kena nyritakake babagan kraton",
+          "geguritan gagrag anyar kudu ditulis nganggo aksara Jawa"
+        ],
+        answer: 1,
+        explanation: "Geguritan gagrag anyar sipate bebas, yaiku ora kaiket paugeran guru gatra, guru wilangan, lan guru lagu, nanging tetep ngutamakake endahing basa (diksi lan purwakanthi)."
+      },
+      {
+        no: 19,
+        topic: "Geguritan",
+        question: "Kang kalebu unsur batin (struktur batin) sajroning geguritan yaiku ....",
+        options: [
+          "tipografi, diksi, lan purwakanthi",
+          "tema, rasa (feeling), nada, lan amanat",
+          "guru gatra, guru wilangan, lan guru lagu",
+          "wiraga, wirama, lan wicara",
+          "lelewaning basa, imaji, lan tembung saroja"
+        ],
+        answer: 1,
+        explanation: "Struktur batin geguritan dumadi saka 4 unsur, yaiku tema (sense), rasa (feeling), nada (tone), lan amanat (intention)."
+      },
+      {
+        no: 20,
+        topic: "Geguritan",
+        question: "Kang kalebu unsur fisik (struktur lahir) sajroning geguritan yaiku ....",
+        options: [
+          "tema lan amanat",
+          "rasa lan nada",
+          "diksi (pamilihe tembung), purwakanthi (rima), tipografi, lan lelewaning basa (majas)",
+          "piwulang becik kang disampekake pangripta",
+          "sikap pangripta marang pamaca"
+        ],
+        answer: 2,
+        explanation: "Struktur fisik geguritan yaiku unsur kang katon lan bisa dideleng langsung ing teks, kayata diksi, imaji, tembung konkret, majas, rima/purwakanthi, lan tipografi."
+      },
+      {
+        no: 21,
+        topic: "Geguritan",
+        question: "Apa bedane tema lan nada ing sajroning geguritan?",
+        options: [
+          "Tema yaiku endahing swara nalika maca, dene nada yaiku irah-irahan geguritan",
+          "Tema yaiku gagasan pokok kang dadi dhasare geguritan, dene nada yaiku sikape pangripta marang pamaca (kayata nuturi, nyindir, utawa sedhih)",
+          "Tema yaiku pesen moral ing pungkasan, dene nada yaiku cacahe wanda saben gatra",
+          "Tema yaiku pilihan tembung kawi, dene nada yaiku obahe awak nalika maca",
+          "Tema lan nada nduweni teges kang padha persis ing struktur fisik geguritan"
+        ],
+        answer: 1,
+        explanation: "Tema minangka ide/gagasan pokok kang nglambari geguritan, dene nada yaiku sikape penyair marang pokok masalah lan pamaca."
+      },
+      {
+        no: 22,
+        topic: "Geguritan",
+        question: "Nalika maca geguritan ana istilah 'wiraga' lan 'wirasa'. Tegese wiraga lan wirasa kang trep yaiku ....",
+        options: [
+          "wiraga yaiku cetha orane pocapan, dene wirasa yaiku banter lirihe swara",
+          "wiraga yaiku obahe awak/polatan kang selaras karo isi geguritan, dene wirasa yaiku penjiwaan utawa penghayatan rasa",
+          "wiraga yaiku irama swara, dene wirasa yaiku jeda pemenggalan tembung",
+          "wiraga yaiku busana kang dienggo, dene wirasa yaiku tema geguritan",
+          "wiraga yaiku panggonan panggung, dene wirasa yaiku cacahing gatra"
+        ],
+        answer: 1,
+        explanation: "Wiraga tegese obahing awak lan ekspresi fisik (gestur), dene wirasa tegese penjiwaan/penghayatan marang isine geguritan."
+      },
+      {
+        no: 23,
+        topic: "Geguritan",
+        question: "Apa pigunane ekspresi utawa wirasa nalika wong maca geguritan ing ngarep wong akeh?",
+        options: [
+          "Supaya anggone maca geguritan cepet rampung",
+          "Supaya isi lan rasa (sedhih, seneng, nesu, semangat) ing geguritan bisa tekan lan dirasakake dening pamireng",
+          "Supaya bisa ngapusi pamireng menawa lali teks geguritane",
+          "Supaya swarane keprungu banter sanajan ora nggunakake mikropon",
+          "Supaya cacahe gatra katon luwih akeh tinimbang asline"
+        ],
+        answer: 1,
+        explanation: "Wirasa utawa penghayatan ekspresi berfungsi nguripake swasana geguritan saengga pesen lan rasa kang dikarepake pangripta bisa krasa dening pamireng."
+      },
+      {
+        no: 24,
+        topic: "Geguritan",
+        question: "Ing geguritan gagrag lawas lan tembang macapat ana istilah 'guru wilangan'. Tegese guru wilangan yaiku ....",
+        options: [
+          "tibaning swara (vokal) ing pungkasaning gatra",
+          "cacahe wanda (suku kata) ing saben sagatra",
+          "cacahe gatra (larik) ing saben sapada",
+          "cacahe pada (bait) ing saben geguritan",
+          "urutan tembung kawi ing wiwitan gatra"
+        ],
+        answer: 1,
+        explanation: "Guru wilangan yaiku cacahe wanda (suku kata) ing saben sagatra (baris)."
+      },
+      {
+        no: 25,
+        topic: "Geguritan",
+        passage: "Ibu...\nSaben wengi panjenengan ndedonga\nNadyan awak sayah lan kringet dleweran\nMung kanggo ndeleng anakmu mukti ing tembe mburi\nOra bakal lali aku marang jasamu",
+        question: "Amanat kang kamot ing pethilan geguritan kasebut yaiku ....",
+        options: [
+          "Wong tuwa kudu nyambut gawe awan lan wengi tanpa leren",
+          "Anak kudu bekti, ngajeni, lan ora nglalekake pengorbanan sarta jasane ibu",
+          "Saben wengi bocah sekolah kudu tangi kanggo sinau",
+          "Ibu ora tau ngrasakake kesel nalika ngopeni anak",
+          "Yen wis sukses ing tembe mburi kudu lunga adoh saka omah"
+        ],
+        answer: 1,
+        explanation: "Amanat geguritan kasebut ngelingake supaya kita tansah ngajeni, bekti, lan eling marang pengorbanan sarta pandongane ibu."
+      },
+      {
+        no: 26,
+        topic: "Pawarta",
+        passage: "Dina Minggu kepungkur, warga Desa Bojong nganakake kerja bakti ngresiki saluran irigasi. Kegiatan iki dianakake amarga saluran banyu kebak sampah lan endhut sing bisa nyebabake banjir nalika mangsa rendheng.",
+        question: "Unsur 'why' (geneya / mengapa) ing teks pawarta kasebut yaiku ....",
+        options: [
+          "Dina Minggu kepungkur",
+          "Warga Desa Bojong",
+          "Nganakake kerja bakti ngresiki saluran irigasi",
+          "Amarga saluran banyu kebak sampah lan endhut kang bisa nyebabake banjir",
+          "Kanthi gotong royong nggawa pacul lan sapu"
+        ],
+        answer: 3,
+        explanation: "Unsur 'why' (mengapa) njlentrehake sebab utawa alesan kedadeyan, yaiku amarga saluran banyu kebak sampah lan endhut kang bisa njalari banjir."
+      },
+      {
+        no: 27,
+        topic: "Pawarta",
+        passage: "Festival Seni Budaya Pelajar SMK sa-Kabupaten Pekalongan digelar kanthi regeng ing Pendhapa Kabupaten Kajen, dina Setu (14/11/2026). Acara kasebut dirawuhi dening atusan siswa saka maneka warna sekolah.",
+        question: "Adhedhasar teks pawarta kasebut, ing ngendi papan panggonan pelaksanaan kegiatan kasebut?",
+        options: [
+          "Aula SMK Hasyim Asy'ari Bojong",
+          "Lapangan Kecamatan Bojong",
+          "Pendhapa Kabupaten Kajen",
+          "Alun-alun Kota Pekalongan",
+          "Gedung Kesenian Jawa Tengah"
+        ],
+        answer: 2,
+        explanation: "Ing teks kasebut kanthi cetha kasebutake yen festival digelar ing Pendhapa Kabupaten Kajen."
+      },
+      {
+        no: 28,
+        topic: "Pawarta",
+        passage: "Lomba Maca Geguritan lan Nulis Aksara Jawa dianakake dening MGMP Bahasa Jawa kanggo mengeti Hari Sumpah Pemuda sarta nuwuhake rasa tresna para siswa marang budaya lokal.",
+        question: "Apa latar belakang utawa tujuan dianakake kegiatan kasebut miturut teks pawarta ing ndhuwur?",
+        options: [
+          "Kanggo ngisi wektu prei akhir semester",
+          "Kanggo mengeti Hari Sumpah Pemuda lan nuwuhake rasa tresna marang budaya lokal",
+          "Kanggo milih ketua OSIS anyar ing tingkat kabupaten",
+          "Kanggo nggolek dana pembangunan gedung sekolah",
+          "Kanggo ngganti mata pelajaran basa Jawa dadi ekstrakurikuler"
+        ],
+        answer: 1,
+        explanation: "Tujuan penyelenggaraan kegiatan kasebut yaiku mengeti Hari Sumpah Pemuda lan nuwuhake rasa tresna siswa marang budaya lokal."
+      },
+      {
+        no: 29,
+        topic: "Pawarta",
+        question: "Nalika maca teks pawarta (berita) ing ngarep kelas utawa siaran, katrampilan kang ana gegayutane karo pemenggalan frasa utawa mandheg sedhela supaya tegese ukara ora salah diarani ....",
+        options: [
+          "intonasi",
+          "artikulasi",
+          "jeda (andhegan)",
+          "volume",
+          "ekspresi"
+        ],
+        answer: 2,
+        explanation: "Jeda utawa andhegan yaiku pemenggalan frasa/ukara nalika maca supaya maksud lan tegese ukara bisa dimangerteni kanthi trep."
+      },
+      {
+        no: 30,
+        topic: "Pawarta",
+        passage: "Rega beras ing sawetara pasar tradisional wiwit mudhun ing minggu iki. Mudhune rega beras kasebut jalaran akeh petani ing wilayah pantura kang wis miwiti panen raya.",
+        question: "Pokok crita utawa inti informasi kang disampekake ing teks pawarta kasebut yaiku ....",
+        options: [
+          "Para petani ing pantura padha gagal panen amarga hama tikus",
+          "Rega beras ing pasar tradisional mudhun amarga wis mlebu mangsa panen raya",
+          "Pasar tradisional sepi panuku amarga rega sembako mundhak",
+          "Pemerintah impor beras saka luar negeri kanggo nyukupi kebutuhan",
+          "Petani luwih seneng nandur jagung tinimbang pari"
+        ],
+        answer: 1,
+        explanation: "Inti pawarta kasebut yaiku mudhune rega beras ing pasar tradisional sing disebabake anane panen raya."
+      },
+      {
+        no: 31,
+        topic: "Pawarta",
+        passage: "Ing pagelaran seni budaya Jawa Tengah, Tari Jangkrik Ngenthir dadi salah sawijining tontonan kang narik kawigaten. Tari rakyat iki dibawakake dening kelompok kesenian tradisional saka tlatah Kabupaten Boyolali lan sakiwa tengene kang nguri-uri seni kerakyatan.",
+        question: "Adhedhasar wacan pawarta seni budaya, Tari Jangkrik Ngenthir dibawakake dening ....",
+        options: [
+          "kelompok kesenian tradisional saka tlatah Boyolali lan sakiwa tengene",
+          "para abdi dalem Kraton Surakarta Hadiningrat",
+          "sanggar tari modern saka kutha Semarang",
+          "kelompok prajurit kraton nalika upacara grebeg",
+          "tim kesenian reog saka Kabupaten Ponorogo"
+        ],
+        answer: 0,
+        explanation: "Tari Jangkrik Ngenthir minangka kesenian rakyat tradisional kang ngrembaka lan dibawakake dening kelompok kesenian tradisional saka tlatah Boyolali/Jawa Tengah."
+      },
+      {
+        no: 32,
+        topic: "Pawarta",
+        passage: "Gerakan lincah para penari Tari Jangkrik Ngenthir diiringi dening swara gamelan Jawa prasaja kayata kendhang, saron, kempul, lan gong kang nambah regeng swasana.",
+        question: "Piranti musik kang dadi pengiring Tari Jangkrik Ngenthir miturut teks kasebut yaiku ....",
+        options: [
+          "gamelan Jawa (kendhang, saron, kempul, lan gong)",
+          "gitar akustik lan biola modern",
+          "angklung lan calung Banyumasan",
+          "rebana lan marawis",
+          "sasando lan tifa"
+        ],
+        answer: 0,
+        explanation: "Tari Jangkrik Ngenthir diiringi piranti musik gamelan Jawa kayata kendhang, saron, kempul, lan gong."
+      },
+      {
+        no: 33,
+        topic: "Pawarta",
+        passage: "Ing pementasan Tari Jangkrik Ngenthir, ana bagean atraksi penari jaran kepang cacah papat kang nari kanthi kompak ngetutake irama kendhang.",
+        question: "Pira cacahe penari jaran kepang ing pementasan Tari Jangkrik Ngenthir adhedhasar pawarta kasebut?",
+        options: [
+          "2 penari",
+          "4 penari",
+          "6 penari",
+          "8 penari",
+          "10 penari"
+        ],
+        answer: 1,
+        explanation: "Ing pementasan Tari Jangkrik Ngenthir kasebutake cacahe penari jaran kepang ana papat (4 penari)."
+      },
+      {
+        no: 34,
+        topic: "Pawarta",
+        passage: "Sawise pagelaran rampung, para seniman padha 'celathon' ing pendhapa, dene para penonton dibagi dadi pirang-pirang 'pepanthan' supaya tertib nalika mulih.",
+        question: "Tegese tembung 'celathon' lan 'pepanthan' ing ukara kasebut kanthi urut yaiku ....",
+        options: [
+          "teturon lan barisan",
+          "guneman / omong-omongan lan kelompok / golongan",
+          "dhahar lan panggonan",
+          "nembang lan panggung",
+          "mlaku-mlaku lan klambi adat"
+        ],
+        answer: 1,
+        explanation: "Ing basa Jawa, 'celathon' tegese guneman/pacelathon (berbincang-bincang), dene 'pepanthan' tegese kelompok utawa golongan."
+      },
+      {
+        no: 35,
+        topic: "Pawarta",
+        passage: "(1) Pemerintah Kabupaten Pekalongan nganakake bazar UMKM ing Alun-alun Kajen wiwit tanggal 1 nganti 3 Desember 2026 kanggo ngundhakake ekonomi warga.\n(2) Bazar iki meluake luwih saka 80 pelaku usaha batik, kuliner khas, lan kerajinan tangan.\n(3) Para pengunjung katon antusias tuku produk lokal.\n(4) Muga-muga acara iki bisa dadi agenda rutin saben taun.",
+        question: "Bagean 'lead' (teras berita / pokok pawarta) ing tuladha pawarta kasebut dituduhake nomer ....",
+        options: [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)",
+          "(2) lan (3)"
+        ],
+        answer: 0,
+        explanation: "Lead utawa teras berita mapan ing paragraf pisanan (nomer 1) kang ngemot inti 5W+1H saka pawarta."
+      },
+      {
+        no: 36,
+        topic: "Pawarta",
+        question: "Gatekna pernyataan-pernyataan ing ngisor iki!\n(1) Kedadeyan kang diwartakake kudu nyata (faktual).\n(2) Isine awujud crita dongeng lan khayalan penulis.\n(3) Pawarta kudu aktual (anyar / lagi wae kedadeyan).\n(4) Basane angel dimangerteni lan mbulet.\n(5) Objektif (apa anane, ora memihak).\nSifat utawa karakteristik pawarta kang bener dituduhake nomer ....",
+        options: [
+          "(1), (2), lan (3)",
+          "(1), (3), lan (5)",
+          "(2), (3), lan (4)",
+          "(2), (4), lan (5)",
+          "(3), (4), lan (5)"
+        ],
+        answer: 1,
+        explanation: "Karakteristik pawarta yaiku faktual (nyata), aktual (anyar), objektif (ora memihak), lan basane komunikatif."
+      },
+      {
+        no: 37,
+        topic: "Pawarta",
+        passage: "Udan deres kang ngguyur wilayah Bojong wiwit jam 14.00 WIB nyebabake sawetara dalan desa kebanjiran nganti dhuwure 30 sentimeter. Warga bebarengan ngresiki godhong-godhong kang nyumpeli selokan supaya banyu cepet surut.",
+        question: "Pernyataan ing ngisor iki kang trep (sesuai) karo isi kutipan pawarta kasebut yaiku ....",
+        options: [
+          "Udan deres ing wilayah Bojong kedadeyan wiwit tengah wengi.",
+          "Dhuwure banyu banjir ing dalan desa nganti rong meter.",
+          "Warga kerja bakti ngresiki selokan supaya banyu banjir cepet surut.",
+          "Banjir disebabake tanggul kali gedhe kang jebol.",
+          "Kabeh warga ngungsi menyang kantor kecamatan."
+        ],
+        answer: 2,
+        explanation: "Ukara 'Warga kerja bakti ngresiki selokan supaya banyu banjir cepet surut' cocog karo ukara kapindho ing kutipan pawarta."
+      },
+      {
+        no: 38,
+        topic: "Jenis Teks",
+        question: "Adhedhasar tujuan utawa maksud panulisane, jenis teks (paragraf) ing pasinaon basa lumrahe kaperang dadi pira?",
+        options: [
+          "2 jenis (narasi lan deskripsi)",
+          "3 jenis (narasi, persuasi, lan geguritan)",
+          "4 jenis (narasi, deskripsi, eksposisi, lan pawarta)",
+          "5 jenis (narasi, deskripsi, eksposisi, argumentasi, lan persuasi)",
+          "6 jenis (narasi, deskripsi, puisi, drama, novel, lan cerkak)"
+        ],
+        answer: 3,
+        explanation: "Adhedhasar tujuan panulisane, teks kaperang dadi 5 jenis utama: Narasi, Deskripsi, Eksposisi, Argumentasi, lan Persuasi."
+      },
+      {
+        no: 39,
+        topic: "Jenis Teks",
+        question: "Jenis teks kang nduweni tujuan utama kanggo nggambarake sawijining objek, panggonan, utawa kahanan kanthi rinci supaya pamaca kaya-kaya ndeleng lan ngrasakake dhewe diarani ....",
+        options: [
+          "teks narasi",
+          "teks deskripsi",
+          "teks eksposisi",
+          "teks argumentasi",
+          "teks persuasi"
+        ],
+        answer: 1,
+        explanation: "Teks deskripsi nduweni tujuan nggambarake sawijining objek kanthi cetha lan rinci."
+      },
+      {
+        no: 40,
+        topic: "Jenis Teks",
+        question: "Apa bedane karakteristik antarane teks narasi lan teks argumentasi?",
+        options: [
+          "Teks narasi nyritakake urutan prastawa/kedadeyan, dene teks argumentasi ngandharake panemu kang dikuatake bukti lan alesan logis",
+          "Teks narasi isine bujukan marang pamaca, dene teks argumentasi nggambarake kaendahan alam",
+          "Teks narasi nggunakake tabel lan grafik, dene teks argumentasi nggunakake alur lan paraga",
+          "Teks narasi sifate ilmiah, dene teks argumentasi sifate dongeng fiksi",
+          "Teks narasi ora nduweni paraga, dene teks argumentasi kudu nduweni latar panggonan"
+        ],
+        answer: 0,
+        explanation: "Narasi nyritakake prastawa kanthi urutan wektu, dene argumentasi mbuktekake sawijining panemu/pendapat nganggo alasan lan fakta."
+      },
+      {
+        no: 41,
+        topic: "Teks Eksposisi",
+        passage: "Gamelan Jawa minangka saperangan piranti musik tradisional kang lumrahe digawe saka campuran tembaga lan timah (perunggu). Saben piranti nduweni fungsi dhewe-dhewe, kayata kendhang kanggo ngatur irama lan gong minangka tandha pungkasaning gatra gendhing.",
+        question: "Wacan ing ndhuwur nyajekake informasi kanthi faktual, objektif, lan nambah kawruh pamaca. Mula teks kasebut kalebu jenis ....",
+        options: [
+          "teks persuasi",
+          "teks narasi",
+          "teks eksposisi",
+          "geguritan gagrag lawas",
+          "crita cekak"
+        ],
+        answer: 2,
+        explanation: "Teks eksposisi yaiku teks kang njlentrehake informasi utawa kawruh kanthi faktual, cetha, lan objektif tanpa meksa pamaca."
+      },
+      {
+        no: 42,
+        topic: "Teks Deskripsi",
+        passage: "Kesenian Barong Blora nduweni wujud kang khas. Sirah barongane digawe saka kayu dadap kang diukir medeni, mripate gedhe mendolo, untune rangap, lan rambute digawe saka duk (ijuk) ireng kang dawa.",
+        question: "Adhedhasar struktur lan isi wacan babagan kesenian barong ing ndhuwur, teks kasebut kalebu jenis ....",
+        options: [
+          "teks narasi sejarah",
+          "teks deskripsi",
+          "teks persuasi",
+          "teks argumentasi",
+          "teks laporan hasil observasi"
+        ],
+        answer: 1,
+        explanation: "Wacan kasebut nggambarake ciri fisik sirah barongan kanthi rinci (identifikasi lan deskripsi bagian) saengga kalebu teks deskripsi."
+      },
+      {
+        no: 43,
+        topic: "Teks Deskripsi",
+        passage: "Kesenian Barong banget populer lan disenengi dening masyarakat ing Kabupaten Blora. Saliyane dadi panglipur ing acara hajatan utawa sedekah bumi, kesenian iki uga ngemot nilai-nilai gotong royong, keberanian, lan nguri-uri tradhisi leluhur.",
+        question: "Adhedhasar wacan kasebut, apa alesan kesenian barong populer ing Kabupaten Blora?",
+        options: [
+          "Amarga rega tikete larang banget",
+          "Amarga mung dipentasake ing njero kraton",
+          "Amarga dadi panglipur masyarakat ing hajatan/sedekah bumi sarta ngemot nilai gotong royong lan tradhisi leluhur",
+          "Amarga kabeh pemain barong asale saka luar negeri",
+          "Amarga ora mbutuhake iringan musik gamelan"
+        ],
+        answer: 2,
+        explanation: "Ing wacan kasebut dijelasake yen barong populer amarga dadi panglipur masyarakat (hajatan/sedekah bumi) lan ngemot nilai budaya sarta gotong royong."
+      },
+      {
+        no: 44,
+        topic: "Geguritan",
+        passage: "Sun gegurit,\nKaanan jaman saiki\nSipat pemudha-pemudhi\nSrawunge saya ndadi\nRaket wewekase sepi...",
+        question: "Geguritan kang diwiwiti nganggo ungkapan 'Sun gegurit' kaya tuladha ing ndhuwur kalebu golongan ....",
+        options: [
+          "geguritan gagrag anyar",
+          "geguritan gagrag lawas",
+          "tembang macapat kinanthi",
+          "parikan rong gatra",
+          "wangsalan padinan"
+        ],
+        answer: 1,
+        explanation: "Ungkapan pambuka 'Sun gegurit' (aku mengarang syair) minangka tetenger khas geguritan gagrag lawas."
+      },
+      {
+        no: 45,
+        topic: "Geguritan",
+        question: "Jenis geguritan kang isih kaiket dening paugeran tartamtu (kayata guru gatra, guru wilangan, guru lagu, lan wiwitan 'sun gegurit') diarani ....",
+        options: [
+          "geguritan bebas",
+          "geguritan gagrag anyar",
+          "geguritan gagrag lawas",
+          "puisi kontemporer",
+          "gancaran"
+        ],
+        answer: 2,
+        explanation: "Geguritan gagrag lawas yaiku geguritan kang isih kaiket dening aturan/paugeran tradisional."
+      },
+      {
+        no: 46,
+        topic: "Geguritan",
+        question: "Apa pigunane (fungsine) pamilihe tembung (diksi) kang trep lan endah ing sajroning nulis geguritan?",
+        options: [
+          "Supaya geguritan angel diwaca dening siswa",
+          "Kanggo nuwuhake rasa kaendahan (estetika), nguatake makna, lan nggugah pangrasane pamaca",
+          "Supaya cacahe kaca (halaman) buku dadi luwih kandel",
+          "Kanggo ngganti fungsi tanda baca titik lan koma",
+          "Supaya geguritan bisa diowahi dadi pawarta koran"
+        ],
+        answer: 1,
+        explanation: "Diksi (pamilihe tembung) kang trep berfungsi nglairake kaendahan, padhet makna, lan nuwuhake daya imajinasi tumrap pamaca."
+      },
+      {
+        no: 47,
+        topic: "Geguritan",
+        question: "Gatekna unsur-unsur ing ngisor iki!\n(1) Tema\n(2) Rasa (feeling)\n(3) Tipografi (wujud penulisan)\n(4) Nada\n(5) Amanat\nUnsur kang DUDU kalebu struktur batin geguritan yaiku nomer ....",
+        options: [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)",
+          "(5)"
+        ],
+        answer: 2,
+        explanation: "Tipografi (nomer 3) kalebu struktur fisik geguritan, dene tema, rasa, nada, lan amanat kalebu struktur batin."
+      },
+      {
+        no: 48,
+        topic: "Maca Geguritan",
+        question: "Ing babagan maca geguritan (4W: Wicara, Wirama, Wiraga, Wirasa), kang diarani 'wicara' yaiku ....",
+        options: [
+          "obahe awak lan polatan nalika maca",
+          "cetha orane anggone ngucapake aksara vokal lan konsonan (pelafalan/artikulasi)",
+          "endhek dhuwure lan banter lirihe swara",
+          "penjiwaan rasa sedhih utawa seneng",
+          "busana adat kang dienggo ing panggung"
+        ],
+        answer: 1,
+        explanation: "Wicara tegese pocapan utawa artikulasi, yaiku cetha orane pangucapan saben tembung lan aksara nalika maca geguritan."
+      },
+      {
+        no: 49,
+        topic: "Maca Geguritan",
+        passage: "Nalika maca geguritan babagan gugure pahlawan ing medan perang, raine Ranti katon sedhih, mripate mbrambang, lan swarane geter kebak rasa haru.",
+        question: "Sikap lan penghayatan kang dituduhake dening Ranti nalika maca geguritan kasebut nuduhake aspek ....",
+        options: [
+          "wicara",
+          "wirama",
+          "wirasa",
+          "tipografi",
+          "purwakanthi"
+        ],
+        answer: 2,
+        explanation: "Penghayatan isi geguritan kang diwujudake liwat rasa haru, sedhih, utawa semangat diarani wirasa."
+      },
+      {
+        no: 50,
+        topic: "Geguritan",
+        question: "Unsur fisik geguritan kang katon saka wujud tata letak utawa bentuk panulisane (kayata rata kiwa, rata tengah, zig-zag, utawa wujud bait-bait tartamtu) diarani ....",
+        options: [
+          "amanat",
+          "tema",
+          "tipografi",
+          "wirasa",
+          "nada"
+        ],
+        answer: 2,
+        explanation: "Tipografi yaiku wujud visual utawa tata letak panulisan baris lan bait ing sajroning geguritan."
+      }
+    ];
+
+    // STATE UJIAN
+    let currentIdx = 0;
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    let raguFlags = new Array(QUESTIONS.length).fill(false);
+    let timerSeconds = 90 * 60; // 90 menit
+    let timerInterval = null;
+    let studentInfo = { nama: "", kelas: "", absen: "" };
+    let startTime = null;
+
+    // MULAI UJIAN
+    document.getElementById("start-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      studentInfo.nama = document.getElementById("input-nama").value.trim();
+      studentInfo.kelas = document.getElementById("input-kelas").value.trim();
+      studentInfo.absen = document.getElementById("input-absen").value.trim();
+
+      document.getElementById("display-nama").textContent = studentInfo.nama;
+      document.getElementById("display-kelas").textContent = `${studentInfo.kelas} • Absen ${studentInfo.absen}`;
+
+      document.getElementById("screen-welcome").classList.add("hidden");
+      document.getElementById("header-controls").classList.remove("hidden");
+      document.getElementById("screen-exam").classList.remove("hidden");
+
+      startTime = Date.now();
+      buildNavGrid();
+      renderQuestion(0);
+      startTimer();
+    });
+
+    // TIMER
+    function startTimer() {
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        updateTimerDisplay();
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          alert("Waktu ujian telah habis! Jawaban Anda akan dikumpulkan secara otomatis.");
+          finishExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerSeconds / 60);
+      const secs = timerSeconds % 60;
+      const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      const el = document.getElementById("timer-display");
+      el.textContent = formatted;
+      if (timerSeconds <= 300) {
+        el.classList.remove("text-amber-300");
+        el.classList.add("text-rose-400", "animate-pulse");
+      }
+    }
+
+    // BUILD NAVIGASI NOMOR
+    function buildNavGrid() {
+      const grid = document.getElementById("nav-grid");
+      grid.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.id = `nav-btn-${idx}`;
+        btn.textContent = q.no;
+        btn.onclick = () => renderQuestion(idx);
+        btn.className = "nav-btn h-10 rounded-lg font-bold text-xs border cursor-pointer flex items-center justify-center";
+        grid.appendChild(btn);
+      });
+      updateNavStyles();
+    }
+
+    function updateNavStyles() {
+      let answered = 0;
+      QUESTIONS.forEach((_, idx) => {
+        if (userAnswers[idx] !== null) answered++;
+        const btn = document.getElementById(`nav-btn-${idx}`);
+        if (!btn) return;
+
+        let base = "nav-btn h-10 rounded-lg font-bold text-xs border cursor-pointer flex items-center justify-center ";
+        if (idx === currentIdx) {
+          base += "ring-2 ring-emerald-700 ring-offset-1 ";
+        }
+
+        if (raguFlags[idx]) {
+          base += "bg-amber-400 border-amber-500 text-amber-950";
+        } else if (userAnswers[idx] !== null) {
+          base += "bg-emerald-600 border-emerald-700 text-white";
+        } else {
+          base += "bg-slate-100 border-slate-300 text-slate-700 hover:bg-slate-200";
+        }
+        btn.className = base;
+      });
+      document.getElementById("answered-count").textContent = answered;
+    }
+
+    // RENDER SOAL
+    function renderQuestion(idx) {
+      currentIdx = idx;
+      const q = QUESTIONS[idx];
+
+      document.getElementById("q-number").textContent = q.no;
+      document.getElementById("q-topic").textContent = q.topic;
+
+      const passageBox = document.getElementById("q-passage-box");
+      if (q.passage) {
+        passageBox.textContent = q.passage;
+        passageBox.classList.remove("hidden");
+      } else {
+        passageBox.classList.add("hidden");
+      }
+
+      document.getElementById("q-text").textContent = q.question;
+
+      const letters = ["A", "B", "C", "D", "E"];
+      const optionsContainer = document.getElementById("q-options");
+      optionsContainer.innerHTML = "";
+
+      q.options.forEach((optText, optIdx) => {
+        const isSelected = userAnswers[idx] === optIdx;
+        const card = document.createElement("button");
+        card.type = "button";
+        card.onclick = () => selectOption(optIdx);
+        card.className = `option-card w-full text-left p-4 rounded-xl border flex items-start gap-3.5 cursor-pointer ${
+          isSelected
+            ? "bg-emerald-50 border-emerald-600 ring-1 ring-emerald-600"
+            : "bg-white border-slate-200 hover:border-emerald-400 hover:bg-slate-50"
+        }`;
+
+        card.innerHTML = `
+          <span class="w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 ${
+            isSelected ? "bg-emerald-700 text-white" : "bg-slate-100 text-slate-700 border border-slate-300"
+          }">
+            ${letters[optIdx]}
+          </span>
+          <span class="text-sm sm:text-base ${isSelected ? "font-semibold text-emerald-950" : "text-slate-700"}">
+            ${optText}
+          </span>
+        `;
+        optionsContainer.appendChild(card);
+      });
+
+      document.getElementById("chk-ragu").checked = raguFlags[idx];
+      document.getElementById("btn-prev").disabled = idx === 0;
+      document.getElementById("btn-next").textContent = idx === QUESTIONS.length - 1 ? "Selesai ✓" : "Selanjutnya →";
+
+      updateNavStyles();
+    }
+
+    function selectOption(optIdx) {
+      userAnswers[currentIdx] = optIdx;
+      renderQuestion(currentIdx);
+    }
+
+    function toggleRagu() {
+      raguFlags[currentIdx] = document.getElementById("chk-ragu").checked;
+      updateNavStyles();
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) renderQuestion(currentIdx - 1);
+    }
+
+    function nextQuestion() {
+      if (currentIdx < QUESTIONS.length - 1) {
+        renderQuestion(currentIdx + 1);
+      } else {
+        confirmFinish();
+      }
+    }
+
+    // KONFIRMASI SELESAI
+    function confirmFinish() {
+      const unanswered = userAnswers.filter((a) => a === null).length;
+      const raguCount = raguFlags.filter((r) => r).length;
+      let msg = `Anda telah menjawab <b>${QUESTIONS.length - unanswered}</b> dari <b>${QUESTIONS.length}</b> soal.`;
+      if (unanswered > 0) {
+        msg += `<br><span class="text-rose-600 font-semibold">Masih ada ${unanswered} soal yang belum dijawab.</span>`;
+      }
+      if (raguCount > 0) {
+        msg += `<br><span class="text-amber-600 font-semibold">Masih ada ${raguCount} soal ditandai ragu-ragu.</span>`;
+      }
+      msg += `<br><br>Apakah Anda yakin ingin mengakhiri ujian dan melihat hasil nilai?`;
+
+      document.getElementById("confirm-summary").innerHTML = msg;
+      document.getElementById("modal-confirm").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("modal-confirm").classList.add("hidden");
+    }
+
+    // SELESAI UJIAN & HITUNG SKOR
+    function finishExam() {
+      clearInterval(timerInterval);
+      closeConfirmModal();
+
+      const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+      const mins = Math.floor(elapsedSeconds / 60);
+      const secs = elapsedSeconds % 60;
+
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        if (userAnswers[idx] === null) {
+          unanswered++;
+        } else if (userAnswers[idx] === q.answer) {
+          correct++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const score = Math.round((correct / QUESTIONS.length) * 100);
+
+      document.getElementById("screen-exam").classList.add("hidden");
+      document.getElementById("header-controls").classList.add("hidden");
+      document.getElementById("screen-result").classList.remove("hidden");
+
+      document.getElementById("res-nama").textContent = studentInfo.nama;
+      document.getElementById("res-info").textContent = `${studentInfo.kelas} • Nomor Absen ${studentInfo.absen}`;
+      document.getElementById("res-score").textContent = score;
+      document.getElementById("res-correct").textContent = correct;
+      document.getElementById("res-wrong").textContent = wrong;
+      document.getElementById("res-unanswered").textContent = unanswered;
+      document.getElementById("res-time").textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+      const predEl = document.getElementById("res-predicate");
+      if (score >= 75) {
+        predEl.textContent = "LULUS KKM (≥ 75)";
+        predEl.className = "text-xs font-bold mt-1 px-2.5 py-0.5 rounded-full inline-block bg-emerald-100 text-emerald-800";
+      } else {
+        predEl.textContent = "BELUM TUNTAS (< 75)";
+        predEl.className = "text-xs font-bold mt-1 px-2.5 py-0.5 rounded-full inline-block bg-rose-100 text-rose-800";
+      }
+
+      renderReview("all");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // RENDER PEMBAHASAN
+    function filterReview(mode) {
+      document.getElementById("filter-all").className =
+        mode === "all"
+          ? "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 text-white cursor-pointer"
+          : "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+      document.getElementById("filter-wrong").className =
+        mode === "wrong"
+          ? "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 text-white cursor-pointer"
+          : "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+      renderReview(mode);
+    }
+
+    function renderReview(mode) {
+      const container = document.getElementById("review-list");
+      container.innerHTML = "";
+      const letters = ["A", "B", "C", "D", "E"];
+
+      QUESTIONS.forEach((q, idx) => {
+        const uAns = userAnswers[idx];
+        const isCorrect = uAns === q.answer;
+        if (mode === "wrong" && isCorrect) return;
+
+        const card = document.createElement("div");
+        card.className = `bg-white rounded-2xl border p-5 shadow-xs ${
+          isCorrect ? "border-emerald-200" : "border-rose-200"
+        }`;
+
+        let badgeHtml = isCorrect
+          ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-xs">✓ Benar</span>`
+          : uAns === null
+          ? `<span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 font-bold text-xs">• Tidak Dijawab</span>`
+          : `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-bold text-xs">✕ Salah</span>`;
+
+        let optionsHtml = q.options
+          .map((opt, oIdx) => {
+            let style = "border-slate-200 bg-slate-50 text-slate-700";
+            let tag = "";
+            if (oIdx === q.answer) {
+              style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
+              tag = `<span class="ml-auto text-xs font-bold text-emerald-700">Kunci Jawaban</span>`;
+            } else if (oIdx === uAns && uAns !== q.answer) {
+              style = "border-rose-400 bg-rose-50 text-rose-950 font-semibold";
+              tag = `<span class="ml-auto text-xs font-bold text-rose-700">Jawaban Anda</span>`;
+            }
+            return `
+              <div class="px-3.5 py-2 rounded-xl border text-xs sm:text-sm flex items-center gap-2.5 ${style}">
+                <span class="font-bold">${letters[oIdx]}.</span>
+                <span>${opt}</span>
+                ${tag}
+              </div>
+            `;
+          })
+          .join("");
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-slate-900 text-sm">Soal No. ${q.no}</span>
+              <span class="text-xs bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-md font-medium">${q.topic}</span>
+            </div>
+            ${badgeHtml}
+          </div>
+          ${q.passage ? `<div class="mb-3 p-3 rounded-xl bg-slate-50 border-l-4 border-slate-400 text-xs text-slate-600 whitespace-pre-line">${q.passage}</div>` : ""}
+          <p class="font-semibold text-slate-900 text-sm sm:text-base mb-3">${q.question}</p>
+          <div class="space-y-2 mb-4">${optionsHtml}</div>
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+            <span class="font-bold text-amber-900">Pembahasan:</span> ${q.explanation}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>
